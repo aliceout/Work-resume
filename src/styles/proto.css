@@ -201,6 +201,13 @@ a.proto-info-card {
   color: var(--c);
   flex-shrink: 0;
 }
+/* Card arrows "→" use the system font on purpose. Since @fontsource 6,
+   U+2192 lives in Inter's "extra" subset (~100 KB), which the homepage
+   would otherwise download for this one glyph. Fontsource 5 had no arrow
+   in Inter, so this keeps the exact same rendering. */
+.proto-card-arr {
+  font-family: system-ui, sans-serif;
+}
 .proto-info-card .proto-card-arr {
   color: var(--c, var(--ink-3));
   font-size: 14px;
